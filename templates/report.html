@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Civic Issue</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        /* Global Styling */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #bfdbfe);
+            margin: 0;
+            padding: 30px 15px;
+            color: #1f2937;
+        }
+
+        /* Main Heading */
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        h3 {
+            color: #1e40af;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Form Container */
+        form {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Labels */
+        label {
+            display: inline-block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        /* Input Fields */
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            background-color: #ffffff;
+            color: #1f2937;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 6px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Read-only Coordinates */
+        input[readonly] {
+            background-color: #f1f5f9;
+            color: #475569;
+            cursor: not-allowed;
+        }
+
+        /* File Upload */
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed #93c5fd;
+            border-radius: 7px;
+            background-color: #eff6ff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 8px 14px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background-color: #bfdbfe;
+        }
+
+        /* Description Box */
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Map Styling */
+        #map {
+            height: 400px;
+            width: 100%;
+            margin-top: 15px;
+            border: 2px solid #bfdbfe;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Submit Button */
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Dashboard Link */
+        body > a {
+            display: block;
+            width: fit-content;
+            margin: 22px auto 0;
+            color: #1d4ed8;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        body > a:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            form {
+                padding: 22px 18px;
+            }
+
+            #map {
+                height: 320px;
+            }
+
+            input[type="text"],
+            select,
+            textarea {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Report a Civic Issue</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Issue Category</label><br>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Pothole">Pothole</option>
+            <option value="Garbage">Garbage</option>
+            <option value="Streetlight">Streetlight</option>
+            <option value="Water Issue">Water Issue</option>
+        </select>
+
+        <br><br>
+
+        <label>Issue Title</label><br>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter issue title"
+            required
+        >
+
+        <br><br>
+
+        <label>Description</label><br>
+
+        <textarea
+            name="description"
+            rows="5"
+            cols="40"
+            placeholder="Describe the issue"
+            required
+        ></textarea>
+
+        <br><br>
+
+        <label>Issue Photo</label><br>
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+        >
+
+        <br><br>
+
+        <h3>Select Issue Location 📍</h3>
+
+        <p>Click on the map to select the complaint location.</p>
+
+        <div id="map"></div>
+
+        <br>
+
+        <label>Latitude</label><br>
+
+        <input
+            type="text"
+            id="latitude"
+            name="latitude"
+            readonly
+            required
+        >
+
+        <br><br>
+
+        <label>Longitude</label><br>
+
+        <input
+            type="text"
+            id="longitude"
+            name="longitude"
+            readonly
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Submit Complaint
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+
+    <!-- Leaflet JS -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <script>
+
+        // Default map location
+        // Tamil Nadu approximate location
+
+        var map = L.map('map').setView([11.1271, 78.6569], 7);
+
+
+        // OpenStreetMap layer
+
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+
+        var marker;
+
+
+        // Click map to select location
+
+        map.on('click', function(e) {
+
+            var latitude = e.latlng.lat;
+            var longitude = e.latlng.lng;
+
+
+            // Remove previous marker
+
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+
+            // Add new marker
+
+            marker = L.marker(
+                [latitude, longitude]
+            ).addTo(map);
+
+
+            marker.bindPopup(
+                "Selected Complaint Location"
+            ).openPopup();
+
+
+            // Put coordinates into form
+
+            document.getElementById("latitude").value =
+                latitude.toFixed(7);
+
+            document.getElementById("longitude").value =
+                longitude.toFixed(7);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

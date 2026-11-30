@@ -1,0 +1,128 @@
+
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Citizen Login</title> 
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #bfdbfe);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        form {
+            background-color: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        a {
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 400px) {
+            form {
+                width: 90%;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head> 
+ 
+<body> 
+ 
+    <h1>Citizen Login</h1> 
+ 
+    <form method="POST"> 
+ 
+        <label>Email</label><br> 
+        <input type="email" name="email" required> 
+ 
+        <br><br> 
+ 
+        <label>Password</label><br> 
+        <input type="password" name="password" required> 
+ 
+        <br><br> 
+ 
+        <button type="submit">Login</button> 
+ 
+    </form> 
+ 
+    <br> 
+ 
+    <a href="/register">Create new account</a> 
+ 
+</body> 
+</html>

@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eff6ff, #f8fafc, #dbeafe);
+            margin: 0;
+            padding: 30px 20px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .complaint-card {
+            background: #ffffff;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .complaint-card h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 23px;
+            overflow-wrap: anywhere;
+        }
+
+        .info {
+            margin: 12px 0;
+            color: #475569;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .info strong,
+        .location strong {
+            color: #1e293b;
+        }
+
+        .status {
+            padding: 10px 14px;
+            background: #eff6ff;
+            border-left: 3px solid #2563eb;
+            border-radius: 5px;
+            color: #1d4ed8;
+        }
+
+        .priority {
+            padding: 10px 14px;
+            background: #fff7ed;
+            border-left: 3px solid #f59e0b;
+            border-radius: 5px;
+            color: #9a3412;
+        }
+
+        .location {
+            margin-top: 18px;
+            padding: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #475569;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-image {
+            display: block;
+            max-width: 100%;
+            max-height: 350px;
+            width: auto;
+            object-fit: contain;
+            margin-top: 18px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .complaint-image:hover {
+            transform: scale(1.02);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 11px 20px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+            transform: translateX(-3px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+        }
+
+        .no-complaints {
+            text-align: center;
+            background: white;
+            padding: 40px 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        .no-complaints h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            font-size: 25px;
+        }
+
+        .no-complaints p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* Complaint Status Tracking Timeline */
+
+        .timeline {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .timeline h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+            font-size: 20px;
+            border-bottom: 1px solid #dbeafe;
+            padding-bottom: 12px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 25px 28px;
+            margin-left: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .timeline-item:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .timeline-status {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e40af;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-remark {
+            margin-top: 8px;
+            color: #475569;
+            line-height: 1.7;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-empty {
+            padding: 14px;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            h1 {
+                font-size: 27px;
+                margin-bottom: 25px;
+            }
+
+            .complaint-card {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            .complaint-card h2 {
+                font-size: 20px;
+            }
+
+            .info {
+                font-size: 14px;
+            }
+
+            .timeline {
+                padding: 16px;
+            }
+
+            .timeline h3 {
+                font-size: 18px;
+            }
+
+            .timeline-item {
+                padding-left: 24px;
+            }
+
+            .complaint-image {
+                max-height: 280px;
+            }
+
+            .no-complaints {
+                padding: 30px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="/dashboard" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <h1>My Complaints</h1>
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+            <div class="complaint-card">
+
+                <h2>{{ complaint.title }}</h2>
+
+                <div class="info">
+                    <strong>Category:</strong>
+                    {{ complaint.category }}
+                </div>
+
+                <div class="info">
+                    <strong>Description:</strong>
+                    {{ complaint.description }}
+                </div>
+
+                <div class="info status">
+                    <strong>Status:</strong>
+                    {{ complaint.status }}
+                </div>
+
+                <div class="info priority">
+                    <strong>Priority:</strong>
+                    {{ complaint.priority }}
+                </div>
+
+                <div class="location">
+                    <strong>Location:</strong><br>
+
+                    Latitude:
+                    {{ complaint.latitude }}
+
+                    <br>
+
+                    Longitude:
+                    {{ complaint.longitude }}
+                </div>
+
+                {% if complaint.image_path %}
+
+                    <img
+                        src="{{ url_for('static', filename=complaint.image_path) }}"
+                        class="complaint-image"
+                        alt="Complaint Image">
+
+                {% endif %}
+
+                {% if complaint.admin_remark %}
+
+                    <div class="info">
+                        <strong>Admin Remark:</strong>
+                        {{ complaint.admin_remark }}
+                    </div>
+
+                {% endif %}
+
+                <div class="info">
+                    <strong>Submitted:</strong>
+                    {{ complaint.created_at }}
+                </div>
+
+                <!-- Complaint Status Tracking Timeline -->
+
+                <div class="timeline">
+
+                    <h3>Complaint Status Tracking</h3>
+
+                    <!-- Original complaint submission -->
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+
+                        <div class="timeline-status">
+                            Submitted
+                        </div>
+
+                        <div class="timeline-date">
+                            {{ complaint.created_at }}
+                        </div>
+
+                        <div class="timeline-remark">
+                            Complaint registered successfully.
+                        </div>
+                    </div>
+
+                    <!-- Actual status update history -->
+
+                    {% if complaint.history %}
+
+                        {% for item in complaint.history %}
+
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+
+                                <div class="timeline-status">
+                                    {{ item.status }}
+                                </div>
+
+                                {% if item.department %}
+                                    <div class="timeline-remark">
+                                        <strong>Department:</strong>
+                                        {{ item.department }}
+                                    </div>
+                                {% endif %}
+
+                                {% if item.admin_remark %}
+                                    <div class="timeline-remark">
+                                        <strong>Admin Remark:</strong>
+                                        {{ item.admin_remark }}
+                                    </div>
+                                {% endif %}
+
+                                <div class="timeline-date">
+                                    {{ item.updated_at }}
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="timeline-empty">
+                            No additional status updates recorded yet.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-complaints">
+                <h2>No Complaints Found</h2>
+                <p>You have not submitted any civic complaints yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

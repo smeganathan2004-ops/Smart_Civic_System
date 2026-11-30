@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Civic System - Admin Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 25px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .logout {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .logout:hover {
+            background: #555;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 5px solid #3498db;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #555;
+            margin: 0 0 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .pending-stat {
+            border-left-color: #f39c12;
+        }
+
+        .resolved-stat {
+            border-left-color: #27ae60;
+        }
+
+        .high-stat {
+            border-left-color: #e74c3c;
+        }
+
+        /* CHARTS */
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .chart-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 330px;
+        }
+
+        /* DEPARTMENT TABLE */
+
+        .department-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .department-table th,
+        .department-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .department-table th {
+            background: #1769aa;
+            color: white;
+        }
+
+        .department-table tbody tr:hover {
+            background: #f1f7fc;
+        }
+
+        /* COMPLAINT CARDS */
+
+        .complaint-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 6px solid #95a5a6;
+        }
+
+        .high-priority-card {
+            border-left-color: #e53935;
+            background: #fffafa;
+        }
+
+        .medium-priority-card {
+            border-left-color: #f39c12;
+        }
+
+        .low-priority-card {
+            border-left-color: #27ae60;
+        }
+
+        .complaint-card h2 {
+            margin-top: 0;
+        }
+
+        .info {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .high-badge {
+            background: #ffe0e0;
+            color: #c62828;
+        }
+
+        .medium-badge {
+            background: #fff0cc;
+            color: #a66a00;
+        }
+
+        .low-badge {
+            background: #d9f7e3;
+            color: #187a3d;
+        }
+
+        .complaint-image {
+            max-width: 250px;
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .complaint-card hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        /* FORMS */
+
+        select,
+        textarea {
+            padding: 11px;
+            margin-top: 8px;
+            max-width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+        }
+
+        select {
+            width: 280px;
+        }
+
+        select[name="status"] {
+            width: 200px;
+        }
+
+        textarea {
+            width: 350px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 20px;
+            margin-top: 12px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e4f85;
+        }
+
+        .no-complaints {
+            text-align: center;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        .priority-heading {
+            margin: 25px 0 15px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #e9eef3;
+        }
+
+        .urgent-heading {
+            background: #ffe6e6;
+            color: #c62828;
+        }
+
+        .medium-heading {
+            background: #fff2d8;
+            color: #9a6200;
+        }
+
+        .low-heading {
+            background: #e2f5e9;
+            color: #187a3d;
+        }
+
+        .section-note {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: -5px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-wrapper {
+                height: 270px;
+            }
+
+            .department-table th,
+            .department-table td {
+                padding: 9px 6px;
+                font-size: 13px;
+            }
+
+            select,
+            select[name="status"],
+            textarea {
+                width: 100%;
+            }
+
+            .complaint-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/logout" class="logout">Logout</a>
+
+    <h1>Smart Civic System - Admin Dashboard</h1>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <p>{{ stats.total_complaints or 0 }}</p>
+        </div>
+
+        <div class="stat-card pending-stat">
+            <h3>Pending Complaints</h3>
+            <p>{{ stats.pending_complaints or 0 }}</p>
+        </div>
+
+        <div class="stat-card resolved-stat">
+            <h3>Resolved Complaints</h3>
+            <p>{{ stats.resolved_complaints or 0 }}</p>
+        </div>
+
+        <div class="stat-card high-stat">
+            <h3>High Priority</h3>
+            <p>{{ stats.high_priority_complaints or 0 }}</p>
+        </div>
+
+    </div>
+
+    <!-- COMPLAINT STATUS CHART -->
+
+    <div class="chart-container">
+
+        <h2>Complaint Status Analytics</h2>
+
+        <div class="chart-wrapper">
+            <canvas id="statusChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- DEPARTMENT SUMMARY -->
+
+    <div class="chart-container">
+
+        <h2>Department-wise Complaint Summary</h2>
+
+        <table class="department-table">
+
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Total Complaints</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if department_labels %}
+
+                    {% for department in department_labels %}
+
+                    <tr>
+                        <td>{{ department }}</td>
+                        <td>{{ department_values[loop.index0] }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="2">No department data available</td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- DEPARTMENT CHART -->
+
+    <div class="chart-container">
+
+        <h2>Department-wise Complaint Analytics</h2>
+
+        <div class="chart-wrapper">
+            <canvas id="departmentChart"></canvas>
+        </div>
+
+    </div>
+
+    <hr style="margin: 30px 0;">
+
+    <!-- COMPLAINT MANAGEMENT -->
+
+    <h2>Complaint Management</h2>
+
+    <p class="section-note">
+        Urgent unresolved complaints are displayed first.
+    </p>
+
+    {% if complaints %}
+
+        {# Priority order: High, Medium, Low #}
+        {% set priority_levels = ['High', 'Medium', 'Low'] %}
+
+        {# Active complaints first, completed complaints last #}
+        {% set status_groups = ['Submitted', 'Assigned', 'In Progress', 'Resolved', 'Closed'] %}
+
+        {% for priority in priority_levels %}
+
+            {% if priority == 'High' %}
+                <h2 class="priority-heading urgent-heading">
+                    HIGH PRIORITY - URGENT COMPLAINTS
+                </h2>
+            {% elif priority == 'Medium' %}
+                <h2 class="priority-heading medium-heading">
+                    MEDIUM PRIORITY COMPLAINTS
+                </h2>
+            {% else %}
+                <h2 class="priority-heading low-heading">
+                    LOW PRIORITY COMPLAINTS
+                </h2>
+            {% endif %}
+
+            {% set ns = namespace(found=false) %}
+
+            {% for status_group in status_groups %}
+
+                {% for complaint in complaints %}
+
+                    {% if (complaint.priority or 'Low') == priority
+                        and (complaint.status or '') == status_group %}
+
+                        {% set ns.found = true %}
+
+                        <div class="complaint-card
+                            {% if priority == 'High' %}high-priority-card
+                            {% elif priority == 'Medium' %}medium-priority-card
+                            {% else %}low-priority-card
+                            {% endif %}">
+
+                            <h2>Complaint #{{ complaint.id }}</h2>
+
+                            <div class="info">
+                                <strong>Citizen:</strong>
+                                {{ complaint.citizen_name }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Title:</strong>
+                                {{ complaint.title }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Category:</strong>
+                                {{ complaint.category }}
+                            </div>
+
+                            <div class="info status">
+                                <strong>Current Status:</strong>
+                                {{ complaint.status }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Priority:</strong>
+
+                                {% if priority == 'High' %}
+                                    <span class="priority-badge high-badge">
+                                        HIGH - URGENT
+                                    </span>
+                                {% elif priority == 'Medium' %}
+                                    <span class="priority-badge medium-badge">
+                                        MEDIUM
+                                    </span>
+                                {% else %}
+                                    <span class="priority-badge low-badge">
+                                        LOW
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="info">
+                                <strong>Department:</strong>
+                                {{ complaint.department or 'Not Assigned' }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Latitude:</strong>
+                                {{ complaint.latitude }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Longitude:</strong>
+                                {{ complaint.longitude }}
+                            </div>
+
+                            <div class="info">
+                                <strong>Submitted:</strong>
+                                {{ complaint.created_at }}
+                            </div>
+
+                            {% if complaint.image_path %}
+
+                                <div class="info">
+                                    <strong>Complaint Image:</strong>
+                                    <br>
+
+                                    <img
+                                        src="{{ url_for('static', filename=complaint.image_path) }}"
+                                        alt="Complaint Image"
+                                        class="complaint-image">
+                                </div>
+
+                            {% endif %}
+
+                            <hr>
+
+                            <!-- UPDATE COMPLAINT -->
+
+                            <form
+                                action="{{ url_for('update_status', complaint_id=complaint.id) }}"
+                                method="POST">
+
+                                <label for="status-{{ complaint.id }}">
+                                    <strong>Update Complaint Status:</strong>
+                                </label>
+
+                                <br>
+
+                                <select
+                                    name="status"
+                                    id="status-{{ complaint.id }}"
+                                    required>
+
+                                    <option value="Submitted"
+                                        {% if complaint.status == 'Submitted' %}selected{% endif %}>
+                                        Submitted
+                                    </option>
+
+                                    <option value="Assigned"
+                                        {% if complaint.status == 'Assigned' %}selected{% endif %}>
+                                        Assigned
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                    <option value="Closed"
+                                        {% if complaint.status == 'Closed' %}selected{% endif %}>
+                                        Closed
+                                    </option>
+
+                                </select>
+
+                                <br><br>
+
+                                <label for="department-{{ complaint.id }}">
+                                    <strong>Assign Department:</strong>
+                                </label>
+
+                                <br>
+
+                                <select
+                                    name="department"
+                                    id="department-{{ complaint.id }}"
+                                    required>
+
+                                    <option value="">
+                                        -- Select Department --
+                                    </option>
+
+                                    <option value="Road Maintenance"
+                                        {% if complaint.department == 'Road Maintenance' %}selected{% endif %}>
+                                        Road Maintenance
+                                    </option>
+
+                                    <option value="Sanitation"
+                                        {% if complaint.department == 'Sanitation' %}selected{% endif %}>
+                                        Sanitation
+                                    </option>
+
+                                    <option value="Electrical"
+                                        {% if complaint.department == 'Electrical' %}selected{% endif %}>
+                                        Electrical
+                                    </option>
+
+                                    <option value="Water Supply"
+                                        {% if complaint.department == 'Water Supply' %}selected{% endif %}>
+                                        Water Supply
+                                    </option>
+
+                                    <option value="Other"
+                                        {% if complaint.department == 'Other' %}selected{% endif %}>
+                                        Other
+                                    </option>
+
+                                </select>
+
+                                <br><br>
+
+                                <label for="remark-{{ complaint.id }}">
+                                    <strong>Admin Remark:</strong>
+                                </label>
+
+                                <br>
+
+                                <textarea
+                                    name="admin_remark"
+                                    id="remark-{{ complaint.id }}"
+                                    rows="3"
+                                    placeholder="Enter update message for citizen">{{ complaint.admin_remark or '' }}</textarea>
+
+                                <br>
+
+                                <button type="submit">
+                                    Update Complaint
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+            {% if not ns.found %}
+
+                <div class="no-complaints">
+                    No {{ priority }} priority complaints found.
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-complaints">
+            <h2>No Complaints Found</h2>
+            <p>There are currently no complaints.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<!-- STATUS CHART SCRIPT -->
+
+<script>
+
+    const chartLabels = {{ chart_labels | tojson }};
+    const chartValues = {{ chart_values | tojson }};
+
+    const ctx = document.getElementById("statusChart");
+
+    if (ctx && typeof Chart !== "undefined") {
+
+        new Chart(ctx, {
+            type: "bar",
+
+            data: {
+                labels: chartLabels,
+
+                datasets: [{
+                    label: "Number of Complaints",
+                    data: chartValues,
+
+                    backgroundColor: [
+                        "#f1c40f",
+                        "#3498db",
+                        "#e67e22",
+                        "#2ecc71",
+                        "#95a5a6"
+                    ],
+
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+    }
+
+</script>
+
+<!-- DEPARTMENT CHART SCRIPT -->
+
+<script>
+
+    const departmentLabels = {{ department_labels | tojson }};
+    const departmentValues = {{ department_values | tojson }};
+
+    const departmentCanvas = document.getElementById("departmentChart");
+
+    if (departmentCanvas && typeof Chart !== "undefined") {
+
+        new Chart(departmentCanvas, {
+            type: "bar",
+
+            data: {
+                labels: departmentLabels,
+
+                datasets: [{
+                    label: "Number of Complaints",
+                    data: departmentValues,
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

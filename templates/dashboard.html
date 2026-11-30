@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | Smart Civic System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation */
+        .navbar {
+            background: #123b63;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #7dd3fc;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-right a:hover {
+            color: #7dd3fc;
+        }
+
+        /* Main Content */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: linear-gradient(120deg, #123b63, #1677a8);
+            color: white;
+            padding: 45px;
+            border-radius: 22px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(18, 59, 99, 0.15);
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .welcome p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #e0f2fe;
+        }
+
+        .welcome-name {
+            color: #bae6fd;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 27px;
+            margin-bottom: 22px;
+            color: #123b63;
+        }
+
+        /* Dashboard Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.09);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 13px;
+            color: #123b63;
+        }
+
+        .card p {
+            font-size: 17px;
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 23px;
+            background: #1677a8;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #105b82;
+        }
+
+        .btn-secondary {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .btn-secondary:hover {
+            background: #bae6fd;
+        }
+
+        /* Quick Categories */
+        .categories-section {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 35px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .category {
+            padding: 25px 12px;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .category-icon {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .category h3 {
+            font-size: 17px;
+            color: #334155;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .welcome {
+                padding: 28px;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .welcome p {
+                font-size: 16px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="brand">
+            🏙️ Smart <span>Civic System</span>
+        </div>
+
+        <div class="nav-right">
+            <a href="/dashboard">Home</a>
+            <a href="/my-complaints">My Complaints</a>
+            <a href="/logout">Logout ↗</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <h1>
+                Welcome, <span class="welcome-name">{{ user_name }}</span> 👋
+            </h1>
+
+            <p>
+                Welcome to your Smart Civic System dashboard.<br>
+                Report civic issues, track your complaints, and help
+                make your community a better place.
+            </p>
+        </section>
+
+        <!-- Main Actions -->
+        <h2 class="section-title">Your Dashboard</h2>
+
+        <section class="card-grid">
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+
+                <h3>Report a Civic Issue</h3>
+
+                <p>
+                    Found a pothole, garbage problem, damaged streetlight,
+                    or another civic issue? Report it to the concerned department.
+                </p>
+
+                <a href="/report" class="btn">
+                    + Report New Issue
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+
+                <h3>My Complaints</h3>
+
+                <p>
+                    View the complaints you have submitted and check their
+                    current status to follow the progress of your requests.
+                </p>
+
+                <a href="/my-complaints" class="btn btn-secondary">
+                    View My Complaints →
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Quick Categories -->
+        <section class="categories-section">
+            <h2 class="section-title">Common Civic Issues</h2>
+
+            <div class="categories">
+
+                <div class="category">
+                    <span class="category-icon">🛣️</span>
+                    <h3>Pothole</h3>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon">🗑️</span>
+                    <h3>Garbage</h3>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon">💡</span>
+                    <h3>Streetlight</h3>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon">🚰</span>
+                    <h3>Water Issue</h3>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Smart Civic Issue Reporting and Resolution Tracking System
+    </footer>
+
+</body>
+</html>
